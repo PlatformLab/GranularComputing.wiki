@@ -30,3 +30,4 @@ This page contains a running list of questions about Granular Computing that the
 * Do 1970's OS APIs still make sense for granular computing? (e.g. Processes, Virtual Memory, Paging, etc)
 * Can we take advantage of ARM CPUs?  (e.g. different memory model)
 * Name?  What should we name our platform?
+* To what degree does a granule know what resources it needs before execution?
