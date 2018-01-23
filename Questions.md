@@ -21,8 +21,14 @@ This page contains a running list of questions about Granular Computing that the
 * Relationship between granules: What does granule to granule communication look like?
 * Do we need to give up on performance of long tasks?
 * Does the platform have specific hardware requirements?
-* Scheduling and Placement: 
+* Scheduling and Placement:
+    * Who is invoking the granules? Granules make granules? Centralized granule launcher?
+    * Do we invoke 1 or many granules at a time?
+    * Do we have space for all code to live in memory?
+    * What are the goals for scheduling?
+    * What is the cost of scheduling?
 * How do we break applications into granules?
+* How big is an application?
 * How does Non-volatile Memory fit into the platform?
 * Cold start: Is cold start common for applications?  How would we make it fast?
 * How can we upgrade long running services?
