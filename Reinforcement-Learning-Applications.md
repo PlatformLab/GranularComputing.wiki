@@ -26,7 +26,7 @@ def rollout(policy, environment):
         # Compute the next action using the policy and use that action to
         # advance the simulation state.
         action = policy.compute_next_action(state)
-        state, reward = environment.step(action)
+        state, reward = environment.step(state, action)
         trajectory.append(action, state, reward)
     return trajectory
 
