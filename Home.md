@@ -1,5 +1,19 @@
 Welcome to the Granular Computing Working Group wiki!
 
+# Upcoming Meeting Topics - Next Meeting 2018-02-15
+1. State - David Durst
+2. Debugging - Henry Qin
+3. Cold Start - Qian Li
+4. Dispatch - Seo Jin Park
+5. Durability - Collin Lee
+
+# Past Meeting Topics
+
+* Introduction and Topic Brainstorm (2018-01-11) - John Ousterhout
+* Scheduling (2018-01-11) - Collin Lee
+* Application Example: Ray (2018-01-25) - Yilong Li
+* Application Example: ExCamera (2018-02-01) - Sadjad Fouladi
+
 # Goals for the Granular Computing Platform
 
 * Low latency: need to support the small tasks that only take 10-100us to complete.
