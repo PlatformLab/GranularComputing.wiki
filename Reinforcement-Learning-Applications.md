@@ -51,12 +51,12 @@ def train_policy(environment):
 TODO
 
 ## Why We Care?
-* Low-latency: end-to-end latency of the control loop < single-digit milliseconds
+* Low-latency: end-to-end latency of the control loop < 10 ms
 * High task throughput: millions of micro-simulations per second?
-* Bursty?
+* Bursty inference?
 * Highly flexible programming model
-    * Dynamic task creation: new tasks can be launched based on the results or the durations of other tasks; or, the underlying computation graph is dynamic
-    * Arbitrary task dependency: the computation graph is a general DAG
+    * Dynamic task creation: new tasks can be launched during program execution (in contrast, static dataflow systems require the task graph to be specified upfront before execution) 
+    * Arbitrary task dependency
     * Asynchrony: e.g. the duration of different simulations vary a lot depending on the actions taken, update the policy as soon as a simulation finishes
     * Stateful computation: tasks may operate on stateful objects (e.g. simulator, neural network weights) 
 * Anything else?
@@ -66,10 +66,13 @@ Ray is a distributed execution framework for RL applications. At the very high-l
 
 ### Key Concepts
 Ray attempts to parallelize single-threaded python programs by introducing two new concepts:
-* Remote Function (RF): side-effect free python functions made remotely executable
+* Remote Function (RF): stateless side-effect free (but may be non-deterministic) python functions made remotely executable
     * Asynchronous invocation: invoking an RF returns a future immediately
     * Arbitrary data dependency: futures returned by one RF can be passed to another RF as inputs to encode task dependencies
     * Nested invocation: an RF can invoke other RFs
+    * Stateless: an RF gets its input data only from its arguments
+    * NOT side-effect free (interestingly, the paper/doc claims otherwise): stateless != side-effect free; actor handles can be passed into RFs and used to invoke actor methods (e.g. [asynchronous parameter server](http://ray.readthedocs.io/en/latest/example-parameter-server.html))
+    * Non-deterministic: e.g. `train_policy` is an RF but there is no guarantee that it will return the same model every time
 * Actor (or Remote Class): stateful python object whose (non-pure) methods can be invoked remotely
     * Serial execution: all methods invocations are serialized by the actor
 
@@ -80,7 +83,25 @@ Ray's API is rather simplistic:
 * `futures = actor.method.remote(args)`: actor method invocation
 * `objects = ray.get(futures)`: block until all `futures` are available
 * `futures_done = ray.wait(futures, k, timeout)`: block until at least `k` futures become available
-* `obj_id = ray.put(object)`: optimization only? 
+* `obj_id = ray.put(object)`: optimization only?
+
+### Programming Model
+Who can invoke a remote function?
+Anyone can invoke a remote function:
+* Driver program
+* Remote function
+* Actor method
+
+Who can invoke an actor method?
+Anyone with an actor handle. And actors can be passed around (at least experimentally).
+
+Can actors communicate with each other?
+I guess an actor method can invoke another actor's method if it has a handle to the other actor. But I am not sure if it's useful in practice or its implication on fault-tolerance.
+
+Examples of using actor?
+* [3rd-party simulator](http://ray.readthedocs.io/en/latest/actors.html#a-more-interesting-actor-example):
+* [Neural network](http://ray.readthedocs.io/en/latest/actors.html#using-gpus-on-actors):
+* [Parameter server](http://ray.readthedocs.io/en/latest/example-parameter-server.html):
 
 ### Examples Made Simple
 The Ray paper gives three abstracted examples to illustrate how easy it is to program in Ray:
@@ -90,4 +111,6 @@ The Ray paper gives three abstracted examples to illustrate how easy it is to pr
 
 ## Discussion
 * Where do other existing frameworks (Spark?) fall short in supporting RL applications?
+
 * What restriction does the Ray framework put on the programs?
+    * Single-threaded programming?
