@@ -85,7 +85,7 @@ Ray's API is rather simplistic:
 * `futures_done = ray.wait(futures, k, timeout)`: block until at least `k` futures become available
 * `obj_id = ray.put(object)`: optimization only?
 
-### Programming Model
+### Questions on Programming Model
 Who can invoke a remote function?
 Anyone can invoke a remote function:
 * Driver program
@@ -93,15 +93,16 @@ Anyone can invoke a remote function:
 * Actor method
 
 Who can invoke an actor method?
-Anyone with an actor handle. And actors can be passed around (at least experimentally).
+Anyone with an actor handle. And actor handles can be passed around (at least experimentally).
 
 Can actors communicate with each other?
-I guess an actor method can invoke another actor's method if it has a handle to the other actor. But I am not sure if it's useful in practice or its implication on fault-tolerance.
+I guess an actor method can invoke another actor's method if it has a handle to the other actor. But I am not yet sure if it's useful in practice or its implication on fault-tolerance.
 
 Examples of using actor?
 * [3rd-party simulator](http://ray.readthedocs.io/en/latest/actors.html#a-more-interesting-actor-example):
 * [Neural network](http://ray.readthedocs.io/en/latest/actors.html#using-gpus-on-actors):
 * [Parameter server](http://ray.readthedocs.io/en/latest/example-parameter-server.html):
+* [Streaming MapReduce](http://ray.readthedocs.io/en/latest/example-streaming.html)
 
 ### Examples Made Simple
 The Ray paper gives three abstracted examples to illustrate how easy it is to program in Ray:
