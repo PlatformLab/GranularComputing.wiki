@@ -51,12 +51,12 @@
 
 ## Data flow visualization
  - Applications tag all data with vector clocks; all data carries lineage
- - + Can trace set of granules that touched / influenced a piece of data
- - - Carrying lineage may be expensive
+ - `+` Can trace set of granules that touched / influenced a piece of data
+ - `-` Carrying lineage may be expensive
 
 ## Automated control flow tracking at granule level
  - On granule invocations, log target granule and invocation arguments
- - + No extra developer effort
- - - Only execution history, no data history
+ - `+` No extra developer effort
+ - `-` Only execution history, no data history
 
     
