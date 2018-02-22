@@ -49,14 +49,28 @@
 
 # Straw Man Designs
 
-## Data flow visualization
- - Applications tag all data with vector clocks; all data carries lineage
- - `+` Can trace set of granules that touched / influenced a piece of data
- - `-` Carrying lineage may be expensive
+## D1: Data flow visualization
+ - Applications tag all data with vector clocks; all data carries lineage  
+   `+` Can trace set of granules that touched / influenced a piece of data  
+   `-` Carrying lineage may be expensive
 
-## Automated control flow tracking at granule level
- - On granule invocations, log target granule and invocation arguments
- - `+` No extra developer effort
- - `-` Only execution history, no data history
+## D2: Automated control flow tracking at granule level
+ - On granule invocations, log target granule and invocation arguments  
+`+` No extra developer effort  
+`-` Only execution history, no data history
 
-    
+## D3: High speed distributed breakpoint
+ - Run a daemon on every machine in the cluster
+ - Every "debuggable" granule will register a shared memory page with the daemon before beginning execution
+ - Before externalizing any output, the granule will check the shared memory page to see if it should pause execution and connect to the debug daemon
+ - Whenever a distributed breakpoint occurs, all the debug daemons across the cluster are contacted
+
+## D3_V2: High speed distributed breakpoint
+ - Run a daemon on every machine in the cluster
+   - When a distributed breakpoint occurs, we will use signals or build some other mechanism to stop all granule executions as quickly as possible.
+
+# Comments on Designs
+ - John mentioned that we need a high-speed logging system, and Henry stated that this is necessary in any case for D1 and D2.
+ - A problem with both versions of D3 is that there is a necessary delay between breakpoint triggering and breakpoint taking effect cluster-wide; this delay may be a substantial fraction of a granule's execution time, making D3 infeasible to actually use.
+ - An additional problem with D3 is that the output of `info granule` will likely be larger than a user can actually analyze by hand.
+ - Matei and John both mentioned that even with D1 and D2, the backwards fanout problem can be a problem depending on the application.
