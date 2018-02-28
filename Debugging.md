@@ -9,7 +9,7 @@
 
 ## Bugs we will defer to traditional debugging techniques
  - Bugs that can be reproduced entirely within a single granule
- - Howevever, isolating the granule and environment that cause a single granule
+ - However, isolating the granule and environment that cause a single granule
    to fail is within scope for this discussion.
 
 ## Classes of bugs we are interested in making easier to debug
@@ -44,7 +44,7 @@
    backwards until we see the root cause.
    - Currently believed to be infeasible
  - "Global" Visibility: Hierarchical view of past granule invocations and outputs
- - Diagnosing root cause: Run a specified subset of granules with inputs from previous execution.
+ - Diagnosing root cause: Run a specified subset of granules with inputs from the previous execution.
  - John: Do we ever need to delete data in such a system?
 
 # Straw Man Designs
@@ -73,4 +73,4 @@
  - John mentioned that we need a high-speed logging system, and Henry stated that this is necessary in any case for D1 and D2.
  - A problem with both versions of D3 is that there is a necessary delay between breakpoint triggering and breakpoint taking effect cluster-wide; this delay may be a substantial fraction of a granule's execution time, making D3 infeasible to actually use.
  - An additional problem with D3 is that the output of `info granule` will likely be larger than a user can actually analyze by hand.
- - Matei and John both mentioned that even with D1 and D2, the backwards fanout problem can be a problem depending on the application.
+ - Matei and John both mentioned that even with D1 and D2, the backward fanout problem can be a problem depending on the application.
