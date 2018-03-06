@@ -1,9 +1,8 @@
 Welcome to the Granular Computing Working Group wiki!
 
-# Upcoming Meeting Topics - Next Meeting 2018-03-01
-1. Cold Start - Qian Li
-2. Dispatch - Seo Jin Park
-3. Durability - Collin Lee
+# Upcoming Meeting Topics - Next Meeting 2018-03-08
+1. Dispatch - Seo Jin Park
+2. Durability - Collin Lee
 
 # Past Meeting Topics
 
@@ -13,6 +12,7 @@ Welcome to the Granular Computing Working Group wiki!
 * Application Example: ExCamera (2018-02-01) - Sadjad Fouladi
 * State (2018-02-15) - David Durst
 * Debugging (2018-02-22)- Henry Qin
+* Cold Start (2018-03-01) - Qian Li
 
 # Goals for the Granular Computing Platform
 
