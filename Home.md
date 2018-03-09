@@ -1,7 +1,7 @@
 Welcome to the Granular Computing Working Group wiki!
 
-# Upcoming Meeting Topics - Next Meeting 2018-03-08
-1. Dispatch - Seo Jin Park
+# Upcoming Meeting Topics - Next Meeting 2018-03-15
+1. Application Example: Granular Sorting - Seo Jin Park
 2. Durability - Collin Lee
 
 # Past Meeting Topics
@@ -13,6 +13,7 @@ Welcome to the Granular Computing Working Group wiki!
 * State (2018-02-15) - David Durst
 * Debugging (2018-02-22)- Henry Qin
 * Cold Start (2018-03-01) - Qian Li
+* Dispatch (2018-03-08) - Seo Jin Park
 
 # Goals for the Granular Computing Platform
 
