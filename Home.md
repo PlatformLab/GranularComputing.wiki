@@ -1,8 +1,8 @@
 Welcome to the Granular Computing Working Group wiki!
 
 # Upcoming Meeting Topics - Next Meeting 2018-03-15
-1. Application Example: Granular Sorting - Seo Jin Park
-2. Durability - Collin Lee
+1. Abstractions for a datacenter platform - Collin Lee
+2. Platform Components Required for Millisecond-scale Sorting - Seo Jin Park
 
 # Past Meeting Topics
 
