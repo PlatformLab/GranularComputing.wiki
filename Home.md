@@ -1,8 +1,6 @@
 Welcome to the Granular Computing Working Group wiki!
 
-# Upcoming Meeting Topics - Next Meeting 2018-03-15
-1. Abstractions for a datacenter platform - Collin Lee
-2. Platform Components Required for Millisecond-scale Sorting - Seo Jin Park
+# Upcoming Meeting Topics - Next Meeting TBD
 
 # Past Meeting Topics
 
@@ -14,6 +12,8 @@ Welcome to the Granular Computing Working Group wiki!
 * Debugging (2018-02-22)- Henry Qin
 * Cold Start (2018-03-01) - Qian Li
 * Dispatch (2018-03-08) - Seo Jin Park
+* Abstractions for a datacenter platform (2018-03-15) - Collin Lee
+* Platform Components Required for Millisecond-scale Sorting (2018-03-22) - Seo Jin Park
 
 # Goals for the Granular Computing Platform
 
